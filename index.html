@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>RTL Local Tasks</title>
+  <style>
+    :root{font:17px/1.6 system-ui,sans-serif;color:#eaf4ee;background:#10251f;color-scheme:dark}
+    *{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:6vh auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}h1{font-size:clamp(1.8rem,5vw,3rem);margin:.5em 0}
+    .eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#8de1b5}
+    p{color:#b5ccc0}.panel{background:#19382c;padding:24px;border:1px solid #315143;border-radius:18px}
+    form,.toolbar{display:flex;gap:10px;flex-wrap:wrap}input[type=text]{flex:1;min-width:160px;background:#10251f;color:inherit;border:1px solid #668a74;border-radius:8px;padding:12px;font:inherit}
+    button,.import{background:#a5e9c0;color:#10251f;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+    button.secondary,.import{background:#294d3b;color:#eaf4ee;border:1px solid #668a74}
+    button:focus-visible,input:focus-visible,.import:focus-within{outline:3px solid #f7cf79;outline-offset:3px}
+    ul{list-style:none;padding:0}li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #315143}
+    li span{flex:1;overflow-wrap:anywhere;white-space:pre-wrap}li.done span{text-decoration:line-through;color:#9ab4a6}
+    input[type=checkbox]{width:22px;height:22px;accent-color:#a5e9c0}li button{font-size:.8rem}
+    .toolbar{margin-top:24px}.import{position:relative;overflow:hidden}.import input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+    #status{min-height:1.6em;color:#f7cf79}footer{margin-top:24px;font-size:.85rem;color:#9ab4a6}#count{font-variant-numeric:tabular-nums}
+  </style>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+  <header><span class="eyebrow">LOCAL • OPEN • YOURS</span><button id="language" class="secondary" lang="fa">فارسی</button></header>
+  <h1 data-text="heading">A little space to get things done.</h1>
+  <p data-text="intro">Your tasks stay in this browser. No account, no cloud, no telemetry.</p>
+  <section class="panel" aria-label="Tasks">
+    <form id="add-form"><input id="title" type="text" dir="auto" maxlength="2000" required aria-label="New task" placeholder="What is next?"><button type="submit" data-text="add">Add task</button></form>
+    <p id="count"></p><ul id="tasks"></ul><p id="empty" data-text="empty">A clear page. Add your first task.</p>
+    <div class="toolbar">
+      <button id="backup" class="secondary" data-text="backup">Export JSON backup</button>
+      <button id="calendar" class="secondary" data-text="calendar">Export iCalendar</button>
+      <label class="import"><span data-text="import">Import JSON backup</span><input id="import" type="file" accept=".json,application/json" aria-label="Import JSON backup"></label>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+  <footer data-text="footer">Prototype 0.1 · Export backups regularly. Clearing browser storage removes local tasks. Sync is not implemented.</footer>
+</main>
+</body>
+</html>
